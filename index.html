@@ -1,0 +1,123 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>हिसाब साथी</title>
+<meta name="claude:search" content="Hisab Sathi is a Nepali and English toolbox with a compound interest calculator, an age calculator, a BS to AD date converter, a loan EMI calculator and a converter for Nepali land and gold units. Each tool has its own tab.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#101a33;--mut:#566079;--line:#d5dbea;--blue:#003893;--red:#c4123f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1326;--card:#161e36;--ink:#eef1fa;--mut:#a9b2ca;--line:#2c3657;--blue:#7ea6ff;--red:#ff6b8b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1326;--card:#161e36;--ink:#eef1fa;--mut:#a9b2ca;--line:#2c3657;--blue:#7ea6ff;--red:#ff6b8b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Noto Sans Devanagari",sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center}
+h1{font-size:1.4rem;line-height:1.3;margin:0}
+button{font:inherit;color:var(--blue);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.out{border-top:4px solid var(--red);border-bottom:4px solid var(--blue);padding:12px 0;margin:16px 0}
+.out output{display:block;font-size:2.3rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:8px}
+label{display:block;margin:12px 0;font-weight:600}
+input,select{width:100%;font:inherit;font-weight:400;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:8px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:160px;margin-top:16px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar i{background:var(--red)}.bar b{background:var(--blue)}
+.key{color:var(--mut);font-size:.9rem}:focus-visible{outline:3px solid var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--blue);text-decoration:none}nav a[aria-current]{background:var(--blue);color:var(--bg)}
+.d{display:flex;gap:6px}h2{font-size:1.15rem}.res{font-size:1.35rem;font-weight:800;border-bottom:4px solid var(--blue);padding-bottom:8px;white-space:pre-line}[hidden]{display:none!important}
+</style>
+<main>
+<header><h1 data-t="app"></h1><button id="lang"></button></header><nav id="nav"></nav><section id="interest"><h2 data-t="title"></h2>
+<div class="out"><span data-t="total"></span><output id="total" aria-live="polite"></output>
+<div class="row"><span data-t="put"></span><strong id="put"></strong></div>
+<div class="row"><span data-t="gain"></span><strong id="gain"></strong></div></div>
+<label><span data-t="p"></span><input id="p" type="number" inputmode="numeric" min="0" value="100000"></label>
+<label><span data-t="m"></span><input id="m" type="number" inputmode="numeric" min="0" value="0"></label>
+<label><span data-t="r"></span><input id="r" type="number" inputmode="decimal" min="0" max="50" step="0.01" value="6"></label>
+<label><span data-t="y"></span><input id="y" type="number" inputmode="numeric" min="1" max="50" value="5"></label>
+<label><span data-t="n"></span><select id="n"><option value="12"></option><option value="4" selected></option><option value="2"></option><option value="1"></option></select></label>
+<label><input id="tax" type="checkbox" checked><span data-t="tax"></span></label>
+<div class="chart" id="chart"></div>
+<p class="key"><span style="color:var(--blue)">■</span> <span data-t="put"></span> &nbsp; <span style="color:var(--red)">■</span> <span data-t="gain"></span></p>
+<p class="key" data-t="note"></p>
+</section>
+<section id="age"><h2 data-t="age"></h2><label><span data-t="cal"></span><select id="ac"><option value="bs">वि.सं. (BS)</option><option value="ad">ई.सं. (AD)</option></select></label><label data-t="born"></label><div class="d" id="ad1"><input type="number" aria-label="Year / साल" placeholder="साल Year"><input type="number" aria-label="Month / महिना" placeholder="महिना Month" min="1" max="12"><input type="number" aria-label="Day / गते" placeholder="गते Day" min="1" max="32"></div><p class="res" id="ageOut" aria-live="polite"></p></section>
+<section id="date"><h2 data-t="date"></h2><label><span data-t="cal"></span><select id="dc"><option value="bs">वि.सं. (BS)</option><option value="ad">ई.सं. (AD)</option></select></label><label data-t="from"></label><div class="d" id="cd"><input type="number" aria-label="Year / साल" placeholder="साल Year"><input type="number" aria-label="Month / महिना" placeholder="महिना Month" min="1" max="12"><input type="number" aria-label="Day / गते" placeholder="गते Day" min="1" max="32"></div><p class="res" id="dateOut" aria-live="polite"></p></section>
+<section id="emi"><h2 data-t="emi"></h2><label><span data-t="loan"></span><input id="lp" type="number" value="1000000"></label><label><span data-t="r"></span><input id="lr" type="number" value="10" step="0.01"></label><label><span data-t="y"></span><input id="ly" type="number" value="5"></label><p class="res" id="emiOut" aria-live="polite"></p></section>
+<section id="units"><h2 data-t="units"></h2><label><span data-t="val"></span><input id="uv" type="number" value="1"></label><label><span data-t="unit"></span><select id="uu"></select></label><p class="res" id="unitOut" aria-live="polite"></p></section>
+</main>
+<script>
+const T={ne:{title:"चक्रवृद्धि ब्याज क्याल्कुलेटर",total:"म्याद पुगेपछि पाउने रकम",put:"तपाईंले राखेको",gain:"कमाएको ब्याज",p:"सुरुको रकम (रु.)",m:"हरेक महिना थप्ने रकम (रु.)",r:"वार्षिक ब्याजदर (%)",y:"अवधि (वर्ष)",n:"ब्याज जोडिने समय",tax:"ब्याजमा ६% कर कटाउने",note:"यो अनुमान मात्र हो। ब्याजदर बदलिन सक्छ; आफ्नो बैंकसँग पुष्टि गर्नुहोस्। कर दर: आ.व. २०८३/८४, व्यक्तिगत निक्षेप। मासिक रकम महिनाको अन्त्यमा जम्मा भएको मानिएको छ।",o:["मासिक","त्रैमासिक","अर्धवार्षिक","वार्षिक"],b:"English",rs:"रु. ",l:" लाख",c:" करोड"},
+en:{title:"Compound interest calculator",total:"Amount at maturity",put:"You put in",gain:"Interest earned",p:"Starting amount (Rs)",m:"Added every month (Rs)",r:"Yearly interest rate (%)",y:"Years",n:"Interest compounds",tax:"Deduct 6% tax on interest",note:"This is an estimate. Rates change, so confirm with your bank. Tax rate: FY 2083/84, individual deposits. Monthly savings are counted at the end of each month.",o:["Monthly","Quarterly","Half-yearly","Yearly"],b:"नेपाली",rs:"Rs ",l:" lakh",c:" crore"}};
+let lang="ne";try{if(localStorage.getItem("lang")==="en")lang="en"}catch(e){}
+const $=id=>document.getElementById(id);
+const dig=s=>lang==="ne"?s.replace(/\d/g,d=>"०१२३४५६७८९"[d]):s;
+const rs=v=>T[lang].rs+dig(Math.round(v).toLocaleString("en-IN"));
+const short=v=>v>=1e7?" ("+dig((v/1e7).toFixed(2))+T[lang].c+")":v>=1e5?" ("+dig((v/1e5).toFixed(2))+T[lang].l+")":"";
+const num=(id,max)=>Math.min(max,Math.max(0,+$(id).value||0));
+function calc(){
+const p=num("p",1e11),m=num("m",1e9),r=num("r",50)/100,y=Math.max(1,Math.round(num("y",50))),n=+$("n").value;
+const i=Math.pow(1+r*($("tax").checked?.94:1)/n,n/12)-1;
+let bal=p,put=p;const hist=[];
+for(let k=1;k<=y*12;k++){bal=bal*(1+i)+m;put+=m;if(k%12===0)hist.push([put,bal])}
+$("total").textContent=rs(bal);
+if(short(bal)){const s=document.createElement("div");s.style.fontSize="1.1rem";s.textContent=short(bal).trim();$("total").append(s)}
+$("put").textContent=rs(put);$("gain").textContent=rs(bal-put);
+$("chart").innerHTML=hist.map(([a,b],k)=>`<div class="bar" title="${dig(String(k+1))}: ${rs(b)}"><i style="height:${bal?(b-a)/bal*100:0}%"></i><b style="height:${bal?a/bal*100:0}%"></b></div>`).join("");
+}
+function paint(){
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[lang][e.dataset.t]);
+[...$("n").options].forEach((o,k)=>o.textContent=T[lang].o[k]);
+$("lang").textContent=T[lang].b;calc();
+}
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}paint()};
+document.addEventListener("input",calc);paint();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.0/dist/nepali-date-converter.umd.js"></script>
+<script>
+Object.assign(T.ne,{app:"हिसाब साथी",tabs:["ब्याज","उमेर","मिति","किस्ता","एकाइ"],age:"उमेर गणना",date:"मिति परिवर्तन",emi:"ऋणको मासिक किस्ता",units:"जग्गा र सुन एकाइ",cal:"पात्रो",born:"जन्म मिति (साल, महिना, गते)",from:"मिति (साल, महिना, गते)",loan:"ऋण रकम (रु.)",val:"परिमाण",unit:"एकाइ",bad:"सही मिति हाल्नुहोस् (वि.सं. २००० देखि २०९०)।",noLib:"मिति सेवा लोड भएन। पेज फेरि खोल्नुहोस्।",ym:["वर्ष","महिना","दिन"],tot:"कुल दिन",next:"अर्को जन्मदिनसम्म दिन",mon:"मासिक किस्ता",int:"जम्मा ब्याज",pay:"जम्मा तिर्नुपर्ने"});
+Object.assign(T.en,{app:"Hisab Sathi",tabs:["Interest","Age","Date","EMI","Units"],age:"Age calculator",date:"Date converter",emi:"Loan monthly instalment",units:"Land and gold units",cal:"Calendar",born:"Date of birth (year, month, day)",from:"Date (year, month, day)",loan:"Loan amount (Rs)",val:"Quantity",unit:"Unit",bad:"Enter a valid date (BS 2000 to 2090).",noLib:"The date service did not load. Reopen the page.",ym:["years","months","days"],tot:"Total days",next:"Days to next birthday",mon:"Monthly instalment",int:"Total interest",pay:"Total to repay"});
+const ND=window.NepaliDate&&(window.NepaliDate.default||window.NepaliDate);
+const IDS=["interest","age","date","emi","units"];
+const MON={ne:["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"],en:["Baisakh","Jestha","Asar","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"]};
+const U={area:{ropani:[508.72,"रोपनी","Ropani"],aana:[31.795,"आना","Aana"],bigha:[6772.63,"बिघा","Bigha"],kattha:[338.63,"कठ्ठा","Kattha"],dhur:[16.93,"धुर","Dhur"],sqm:[1,"वर्ग मिटर","Sq metre"],sqft:[.092903,"वर्ग फिट","Sq foot"]},weight:{tola:[11.6638,"तोला","Tola"],gram:[1,"ग्राम","Gram"]}};
+const day=x=>Math.round(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5);
+const parts=x=>{const b=ND.fromAD(x).getBS();return[b.year,b.month,b.date]};
+function fromBS(y,m,d){const x=new ND(y,m,d),b=x.getBS();if(b.year!==y||b.month!==m||b.date!==d)throw 0;return x.toJsDate()}
+function read(id,cal){const[y,m,d]=[...$(id).children].map(e=>+e.value);if(!y||!m||!d)throw 0;
+ if(cal==="bs")return fromBS(y,m-1,d);const x=new Date(y,m-1,d);if(x.getMonth()!==m-1||x.getDate()!==d)throw 0;parts(x);return x}
+const today=()=>{const[y,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kathmandu"}).format(new Date()).split("-").map(Number);return new Date(y,m-1,d)};
+function fill(id,cal){const x=today(),v=cal==="bs"?parts(x):[x.getFullYear(),x.getMonth(),x.getDate()];[v[0],v[1]+1,v[2]].forEach((n,k)=>$(id).children[k].value=n)}
+function shift(b,months){const t=b[0]*12+b[1]+months,y=Math.floor(t/12),m=t%12;for(let d=b[2];;d--){try{return fromBS(y,m,d)}catch(e){if(d<29)throw e}}}
+function dates(){
+ if(!ND){$("ageOut").textContent=$("dateOut").textContent=T[lang].noLib;return}
+ const t=T[lang],n=v=>dig(String(v));
+ try{const born=read("ad1",$("ac").value),now=today();if(born>now)throw 0;
+  const b=parts(born),c=parts(now);let months=(c[0]-b[0])*12+c[1]-b[1];if(shift(b,months)>now)months--;
+  let out=[Math.floor(months/12),months%12,day(now)-day(shift(b,months))].map((v,k)=>n(v)+" "+t.ym[k]).join(", ")+"\n"+t.tot+": "+n(day(now)-day(born));
+  try{out+="\n"+t.next+": "+n(day(shift(b,(Math.floor(months/12)+1)*12))-day(now))}catch(e){}
+  $("ageOut").textContent=out}catch(e){$("ageOut").textContent=t.bad}
+ try{const bs=$("dc").value==="bs",x=read("cd",$("dc").value),p=parts(x);
+  const w=x.toLocaleDateString(lang==="ne"?"ne-NP":"en-US",{weekday:"long"});
+  $("dateOut").textContent=(bs?x.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+" AD":n(p[0])+" "+MON[lang][p[1]]+" "+n(p[2]))+"\n"+w}catch(e){$("dateOut").textContent=t.bad}
+}
+function other(){
+ const t=T[lang],P=num("lp",1e11),r=num("lr",50)/1200,k=Math.round(num("ly",50)*12);
+ const e=k?(r?P*r/(1-Math.pow(1+r,-k)):P/k):0;
+ $("emiOut").textContent=t.mon+": "+rs(e)+"\n"+t.int+": "+rs(k?e*k-P:0)+"\n"+t.pay+": "+rs(e*k);
+ const key=$("uu").value,g=U.area[key]?U.area:U.weight,base=num("uv",1e9)*g[key][0];
+ $("unitOut").textContent=Object.entries(g).filter(([u])=>u!==key).map(([u,a])=>dig((+(base/a[0]).toFixed(3)).toString())+" "+a[lang==="ne"?1:2]).join("\n");
+}
+function show(){const h=IDS.includes(location.hash.slice(1))?location.hash.slice(1):"interest";IDS.forEach(i=>$(i).hidden=i!==h);[...$("nav").children].forEach((a,k)=>a.toggleAttribute("aria-current",IDS[k]===h))}
+function labels(){paint();$("nav").innerHTML=IDS.map((i,k)=>`<a href="#${i}">${T[lang].tabs[k]}</a>`).join("");
+ const v=$("uu").value||"ropani";$("uu").innerHTML=Object.values(U).flatMap(g=>Object.entries(g)).map(([u,a])=>`<option value="${u}">${a[lang==="ne"?1:2]}</option>`).join("");$("uu").value=v;show();dates();other()}
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+addEventListener("hashchange",show);
+if(ND){fill("cd","bs");const x=$("ad1").children;x[0].value=2055;x[1].value=1;x[2].value=1}
+$("dc").onchange=()=>{if(ND)fill("cd",$("dc").value);dates()};
+document.addEventListener("input",()=>{dates();other()});
+$("ac").onchange=()=>{const x=$("ad1").children,y=$("ac").value==="bs"?2055:1998;x[0].value=y;x[1].value=1;x[2].value=1;dates()};
+labels();
+</script>
