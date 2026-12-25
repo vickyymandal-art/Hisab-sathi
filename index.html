@@ -54,6 +54,10 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{padding:4px 12px;bor
 <section id="power" hidden><h2 data-t="power"></h2><label><span data-t="amp"></span><select id="xamp"><option value="0">5 A</option><option value="1">15 A</option><option value="2">30 A</option><option value="3">60 A</option></select></label><label><span data-t="unitsUsed"></span><input id="xun" type="number" inputmode="decimal" min="0" value="100"></label><p class="res" id="powerOut" aria-live="polite"></p><p class="key" data-t="powerNote"></p></section>
 <section id="nepse" hidden><h2 data-t="nepse"></h2><label><span data-t="qty"></span><input id="nq" type="number" inputmode="decimal" min="0" value="100"></label><label><span data-t="bp"></span><input id="nb" type="number" inputmode="decimal" min="0" value="500"></label><label><span data-t="sp"></span><input id="ns" type="number" inputmode="decimal" min="0" value="600"></label><label><input type="checkbox" id="nl"><span data-t="long"></span></label><p class="res" id="nepseOut" aria-live="polite"></p><p class="key" data-t="nepseNote"></p></section>
 <section id="byaj" hidden><h2 data-t="byaj"></h2><label><span data-t="bamt"></span><input id="bamt" type="number" min="0" value="100000"></label><label><span data-t="brate"></span><input id="brate" type="number" min="0" step="0.01" value="0.83"></label><label data-t="bfrom"></label><div class="d" id="bf"><input type="number" placeholder="साल" aria-label="साल"><input type="number" placeholder="महिना" aria-label="महिना"><input type="number" placeholder="गते" aria-label="गते"></div><label data-t="bto"></label><div class="d" id="bt"><input type="number" placeholder="साल" aria-label="साल"><input type="number" placeholder="महिना" aria-label="महिना"><input type="number" placeholder="गते" aria-label="गते"></div><p class="res" id="byajOut" aria-live="polite"></p><p class="key" data-t="byajNote"></p></section>
+<section id="milk" hidden><h2 data-t="milk"></h2><label><span data-t="mrate"></span><input id="mrate" type="number" min="0" value=""></label><label><span data-t="mqty"></span><input id="mqty" type="number" min="0" value=""></label><button type="button" id="madd" data-t="add"></button><p class="res" id="milkOut" aria-live="polite"></p><ul id="milkList" class="log"></ul><p class="key" data-t="milkNote"></p></section>
+<section id="kharcha" hidden><h2 data-t="kharcha"></h2><label><span data-t="kname"></span><input id="kname" type="text" min="0" value=""></label><label><span data-t="kamt"></span><input id="kamt" type="number" min="0" value=""></label><button type="button" id="kadd" data-t="add"></button><p class="res" id="kharchaOut" aria-live="polite"></p><ul id="kharchaList" class="log"></ul><p class="key" data-t="kharchaNote"></p></section>
+<section id="words" hidden><h2 data-t="words"></h2><label><span data-t="wnum"></span><input id="wnum" type="number" min="0" value="125000"></label><p class="res" id="wordsOut" aria-live="polite"></p><p class="key" data-t="wordsNote"></p></section>
+<section id="sos" hidden><h2 data-t="sos"></h2><div id="sosList"></div><p class="key" data-t="sosNote"></p></section>
 <footer style="margin:24px 0;border-top:1px solid var(--line);padding-top:12px">
 <details><summary style="cursor:pointer;color:var(--blue);font-weight:800">❤️ <span data-t="support"></span></summary>
 <p data-t="supportText"></p>
@@ -222,5 +226,38 @@ section h2{margin-bottom:16px}
 const ICONS={byaj:"🤝",interest:"🏦",age:"🎂",date:"📅",emi:"💳",units:"📏",salary:"🧾",gold:"🪙",sip:"🎯",remit:"💱",power:"💡",nepse:"📈"};
 const plain=labels;labels=()=>{plain();[...$("nav").children].forEach((a,k)=>a.dataset.icon=ICONS[IDS[k]])};
 $("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+labels();
+</script>
+<style>.log{list-style:none;padding:0}.log li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}#sosList a{display:flex;justify-content:space-between;padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800}#madd,#kadd{width:100%;padding:12px;font-weight:800}</style>
+<script>
+{const k=IDS.indexOf("sip");if(k>-1){IDS.splice(k,1);T.ne.tabs.splice(k,1);T.en.tabs.splice(k,1)}}
+IDS.push("milk","kharcha","words","sos");T.ne.tabs.push("दूध","खर्च","अक्षरमा","आपत्‌");T.en.tabs.push("Milk","Expense","In words","Emergency");
+Object.assign(ICONS,{milk:"🥛",kharcha:"📒",words:"🔤",sos:"🆘"});
+Object.assign(T.ne,{milk:"दूध हिसाब",mrate:"प्रति लिटर दर (रु.)",mqty:"आजको दूध (लिटर)",milkNote:"विवरण यही फोनमा मात्र बस्छ। ब्राउजर डाटा मेटाए हराउँछ।",kharcha:"खर्च डायरी",kname:"के मा खर्च",kamt:"रकम (रु.)",kharchaNote:"विवरण यही फोनमा मात्र बस्छ। ब्राउजर डाटा मेटाए हराउँछ।",words:"अंक अक्षरमा",wnum:"रकम (रु.)",wordsNote:"चेक लेख्नुअघि एक पटक जाँच्नुहोस्।",sos:"आपत्कालीन नम्बर",sosNote:"फोन गर्न नम्बरमा थिच्नुहोस्।",add:"+ थप्नुहोस्",month:"यो महिना",litre:"लिटर",del:"हटाउने",sosN:["प्रहरी","दमकल","एम्बुलेन्स","ट्राफिक","बाल हेल्पलाइन","महिला हेल्पलाइन"]});
+Object.assign(T.en,{milk:"Milk account",mrate:"Rate per litre (Rs)",mqty:"Today's milk (litres)",milkNote:"Records stay only on this phone and are lost if you clear browser data.",kharcha:"Expense diary",kname:"Spent on",kamt:"Amount (Rs)",kharchaNote:"Records stay only on this phone and are lost if you clear browser data.",words:"Number in words",wnum:"Amount (Rs)",wordsNote:"Check once before writing a cheque.",sos:"Emergency numbers",sosNote:"Tap a number to call.",add:"+ Add",month:"This month",litre:"litres",del:"Delete",sosN:["Police","Fire","Ambulance","Traffic","Child helpline","Women helpline"]});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const logs={milk:load("milk",[]),kharcha:load("kharcha",[])};$("mrate").value=load("mrate",100);
+const monthOf=x=>ND?parts(x).slice(0,2).join():x.getFullYear()+","+x.getMonth();
+const stamp=iso=>{const x=new Date(iso+"T00:00");if(!ND)return iso;const p=parts(x);return MON[lang][p[1]]+" "+dig(String(p[2]))};
+const iso=()=>{const x=today();return[x.getFullYear(),x.getMonth()+1,x.getDate()].map((n,k)=>String(n).padStart(k?2:4,"0")).join("-")};
+function ledger(key){const t=T[lang],now=monthOf(today()),list=$(key+"List"),rows=logs[key].filter(e=>monthOf(new Date(e.d+"T00:00"))===now);
+ const sum=rows.reduce((a,e)=>a+e.v,0);
+ $(key+"Out").textContent=t.month+": "+(key==="milk"?dig(String(+sum.toFixed(2)))+" "+t.litre+" = "+rs(sum*num("mrate",1e5)):rs(sum));
+ list.replaceChildren(...rows.slice().reverse().map(e=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");
+  a.textContent=stamp(e.d)+" · "+(key==="milk"?dig(String(e.v))+" "+t.litre:e.n+" "+rs(e.v));b.textContent="✕";b.setAttribute("aria-label",t.del);
+  b.onclick=()=>{logs[key].splice(logs[key].indexOf(e),1);keep(key,logs[key]);ledger(key)};li.append(a,b);return li}))}
+$("madd").onclick=()=>{const v=num("mqty",1000);if(!v)return;logs.milk.push({d:iso(),v});keep("milk",logs.milk);$("mqty").value="";ledger("milk")};
+$("kadd").onclick=()=>{const v=num("kamt",1e10);if(!v)return;logs.kharcha.push({d:iso(),n:$("kname").value.trim(),v});keep("kharcha",logs.kharcha);$("kamt").value="";$("kname").value="";ledger("kharcha")};
+const NE="शून्य,एक,दुई,तीन,चार,पाँच,छ,सात,आठ,नौ,दश,एघार,बाह्र,तेह्र,चौध,पन्ध्र,सोह्र,सत्र,अठार,उन्नाइस,बीस,एक्काइस,बाइस,तेइस,चौबीस,पच्चीस,छब्बीस,सत्ताइस,अट्ठाइस,उनन्तीस,तीस,एकतीस,बत्तीस,तेत्तीस,चौँतीस,पैँतीस,छत्तीस,सैँतीस,अठतीस,उनन्चालीस,चालीस,एकचालीस,बयालीस,त्रिचालीस,चवालीस,पैँतालीस,छयालीस,सच्चालीस,अठचालीस,उनन्चास,पचास,एकाउन्न,बाउन्न,त्रिपन्न,चउन्न,पचपन्न,छपन्न,सन्ताउन्न,अन्ठाउन्न,उनन्साठी,साठी,एकसट्ठी,बयसट्ठी,त्रिसट्ठी,चौसट्ठी,पैँसट्ठी,छयसट्ठी,सतसट्ठी,अठसट्ठी,उनन्सत्तरी,सत्तरी,एकहत्तर,बहत्तर,त्रिहत्तर,चौहत्तर,पचहत्तर,छयहत्तर,सतहत्तर,अठहत्तर,उनासी,असी,एकासी,बयासी,त्रियासी,चौरासी,पचासी,छयासी,सतासी,अठासी,उनान्नब्बे,नब्बे,एकानब्बे,बयानब्बे,त्रियानब्बे,चौरानब्बे,पन्चानब्बे,छयानब्बे,सन्तानब्बे,अन्ठानब्बे,उनान्सय".split(",");
+const EN="zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen".split(","),TENS=",,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety".split(",");
+const small=n=>lang==="ne"?NE[n]:n<20?EN[n]:TENS[Math.floor(n/10)]+(n%10?"-"+EN[n%10]:"");
+function words(n){if(n<100)return small(n);const units=[[1e9,"अर्ब","arab"],[1e7,"करोड","crore"],[1e5,"लाख","lakh"],[1e3,"हजार","thousand"],[100,"सय","hundred"]];
+ for(const[u,a,b]of units)if(n>=u)return words(Math.floor(n/u))+" "+(lang==="ne"?a:b)+(n%u?" "+words(n%u):"")}
+function daily(){ledger("milk");ledger("kharcha");keep("mrate",num("mrate",1e5));
+ const w=words(Math.floor(num("wnum",999999999999)));$("wordsOut").textContent=lang==="ne"?"रुपैयाँ "+w+" मात्र":"Rupees "+w+" only";
+ $("sosList").replaceChildren(...["100","101","102","103","1098","1145"].map((n,k)=>{const a=document.createElement("a"),x=document.createElement("span"),y=document.createElement("span");a.href="tel:"+n;x.textContent=T[lang].sosN[k];y.textContent="📞 "+dig(n);a.append(x,y);return a}))}
+const older=labels;labels=()=>{older();daily()};
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+document.addEventListener("input",daily);
 labels();
 </script>
