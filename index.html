@@ -124,7 +124,7 @@ function other(){
  const key=$("uu").value,g=U.area[key]?U.area:U.weight,base=num("uv",1e9)*g[key][0];
  $("unitOut").textContent=Object.entries(g).filter(([u])=>u!==key).map(([u,a])=>dig((+(base/a[0]).toFixed(3)).toString())+" "+a[lang==="ne"?1:2]).join("\n");
 }
-function show(){const h=IDS.includes(location.hash.slice(1))?location.hash.slice(1):"interest";IDS.forEach(i=>$(i).hidden=i!==h);[...$("nav").children].forEach((a,k)=>a.toggleAttribute("aria-current",IDS[k]===h))}
+function show(){const h=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS.includes("byaj")?"byaj":"interest";IDS.forEach(i=>$(i).hidden=i!==h);[...$("nav").children].forEach((a,k)=>a.toggleAttribute("aria-current",IDS[k]===h))}
 function labels(){paint();$("nav").innerHTML=IDS.map((i,k)=>`<a href="#${i}">${T[lang].tabs[k]}</a>`).join("");
  const v=$("uu").value||"ropani";$("uu").innerHTML=Object.values(U).flatMap(g=>Object.entries(g)).map(([u,a])=>`<option value="${u}">${a[lang==="ne"?1:2]}</option>`).join("");$("uu").value=v;show();dates();other()}
 $("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
@@ -203,5 +203,11 @@ if(ND){const n=parts(today());[n[0],n[1]+1,n[2]].forEach((v,k)=>{$("bt").childre
 const last=labels;labels=()=>{last();byaj()};
 $("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
 document.addEventListener("input",byaj);
+labels();
+</script>
+<script>
+IDS.unshift(IDS.pop());for(const l of ["ne","en"])T[l].tabs.unshift(T[l].tabs.pop());
+T.ne.tabs[0]="ऋण ब्याज";T.en.tabs[0]="Loan Byaj";T.ne.tabs[1]="बैंक बचत";T.en.tabs[1]="Bank Savings";
+T.ne.title="बैंक बचतको ब्याज";T.en.title="Bank savings interest";T.ne.byaj="ऋणको ब्याज (साहु-आसामी)";T.en.byaj="Personal loan interest";
 labels();
 </script>
