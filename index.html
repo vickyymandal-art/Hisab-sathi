@@ -50,6 +50,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{padding:4px 12px;bor
 <section id="salary" hidden><h2 data-t="salary"></h2><label><span data-t="sal"></span><input id="ts" type="number" inputmode="decimal" min="0" value="60000"></label><label><span data-t="months"></span><input id="tm" type="number" inputmode="decimal" min="0" value="13"></label><label><span data-t="ded"></span><input id="td" type="number" inputmode="decimal" min="0" value="0"></label><label><input type="checkbox" id="tssf"><span data-t="ssf"></span></label><label><input type="checkbox" id="tw"><span data-t="woman"></span></label><p class="res" id="salaryOut" aria-live="polite"></p><p class="key" data-t="salaryNote"></p></section>
 <section id="gold" hidden><h2 data-t="gold"></h2><label><span data-t="rate"></span><input id="gr" type="number" inputmode="decimal" min="0" value=""></label><label><span data-t="tola"></span><input id="gw" type="number" inputmode="decimal" min="0" value="1"></label><label><span data-t="making"></span><input id="gm" type="number" inputmode="decimal" min="0" value="0"></label><p class="res" id="goldOut" aria-live="polite"></p><p class="key" data-t="goldNote"></p></section>
 <section id="sip" hidden><h2 data-t="sip"></h2><label><span data-t="goal"></span><input id="sg" type="number" inputmode="decimal" min="0" value="1000000"></label><label><span data-t="r"></span><input id="sr" type="number" inputmode="decimal" min="0" value="6"></label><label><span data-t="y"></span><input id="sy" type="number" inputmode="decimal" min="0" value="5"></label><p class="res" id="sipOut" aria-live="polite"></p><p class="key" data-t="sipNote"></p></section>
+<section id="remit" hidden><h2 data-t="remit"></h2><label><span data-t="famt"></span><input id="xfa" type="number" inputmode="decimal" min="0" value="1000"></label><label><span data-t="frate"></span><input id="xfr" type="number" inputmode="decimal" min="0" value=""></label><p class="res" id="remitOut" aria-live="polite"></p><p class="key" data-t="remitNote"></p></section>
+<section id="power" hidden><h2 data-t="power"></h2><label><span data-t="amp"></span><select id="xamp"><option value="0">5 A</option><option value="1">15 A</option><option value="2">30 A</option><option value="3">60 A</option></select></label><label><span data-t="unitsUsed"></span><input id="xun" type="number" inputmode="decimal" min="0" value="100"></label><p class="res" id="powerOut" aria-live="polite"></p><p class="key" data-t="powerNote"></p></section>
+<section id="nepse" hidden><h2 data-t="nepse"></h2><label><span data-t="qty"></span><input id="nq" type="number" inputmode="decimal" min="0" value="100"></label><label><span data-t="bp"></span><input id="nb" type="number" inputmode="decimal" min="0" value="500"></label><label><span data-t="sp"></span><input id="ns" type="number" inputmode="decimal" min="0" value="600"></label><label><input type="checkbox" id="nl"><span data-t="long"></span></label><p class="res" id="nepseOut" aria-live="polite"></p><p class="key" data-t="nepseNote"></p></section>
 </main>
 <script>
 const T={ne:{title:"चक्रवृद्धि ब्याज क्याल्कुलेटर",total:"म्याद पुगेपछि पाउने रकम",put:"तपाईंले राखेको",gain:"कमाएको ब्याज",p:"सुरुको रकम (रु.)",m:"हरेक महिना थप्ने रकम (रु.)",r:"वार्षिक ब्याजदर (%)",y:"अवधि (वर्ष)",n:"ब्याज जोडिने समय",tax:"ब्याजमा ६% कर कटाउने",note:"यो अनुमान मात्र हो। ब्याजदर बदलिन सक्छ; आफ्नो बैंकसँग पुष्टि गर्नुहोस्। कर दर: आ.व. २०८३/८४, व्यक्तिगत निक्षेप। मासिक रकम महिनाको अन्त्यमा जम्मा भएको मानिएको छ।",o:["मासिक","त्रैमासिक","अर्धवार्षिक","वार्षिक"],b:"English",rs:"रु. ",l:" लाख",c:" करोड"},
@@ -141,5 +144,35 @@ function extra(){const t=T[lang];
 const before=labels;labels=()=>{before();extra()};
 $("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
 document.addEventListener("input",extra);
+labels();
+</script>
+<script>
+IDS.push("remit","power","nepse");
+T.ne.tabs.push("रेमिट","बिजुली","सेयर");T.en.tabs.push("Remit","Power","Shares");
+Object.assign(T.ne,{remit:"विदेशी मुद्रा रुपैयाँमा",famt:"विदेशी रकम",frate:"आजको दर (१ एकाइको रु.)",remitNote:"बैंक वा रेमिटको आजको दर आफैं हाल्नुहोस्। शुल्क समावेश छैन।",discount:"छुट र VAT",price:"मूल्य (रु.)",disc:"छुट (%)",vat:"१३% VAT थप्ने",discountNote:"",countdown:"कति दिन बाँकी",pick:"मिति रोज्नुहोस् (ई.सं.)",countdownNote:"वि.सं. मिति भए पहिले मिति ट्याबमा बदल्नुहोस्।",split:"खर्च बाँडफाँड",bill:"जम्मा खर्च (रु.)",people:"कति जना",splitNote:"",power:"बिजुली बिल",amp:"मिटर क्षमता",unitsUsed:"महिनाको युनिट",powerNote:"घरायसी सिंगल फेज, २०८३/८४ को अनुमान। छुट, जरिवाना र अन्य शुल्क समावेश छैन।",save:"बचत",fin:"तिर्नुपर्ने",left:"दिन बाँकी",ago:"दिन बितिसक्यो",each:"प्रति व्यक्ति",en:"ऊर्जा शुल्क",min:"न्यूनतम शुल्क",vt:"VAT",tl:"जम्मा"});
+Object.assign(T.en,{remit:"Foreign money to rupees",famt:"Foreign amount",frate:"Today's rate (Rs for 1 unit)",remitNote:"Enter your bank or remittance rate. Fees are not included.",discount:"Discount and VAT",price:"Price (Rs)",disc:"Discount (%)",vat:"Add 13% VAT",discountNote:"",countdown:"Days countdown",pick:"Pick a date (AD)",countdownNote:"For a BS date, convert it in the Date tab first.",split:"Bill split",bill:"Total bill (Rs)",people:"Number of people",splitNote:"",power:"Electricity bill",amp:"Meter capacity",unitsUsed:"Units in the month",powerNote:"Home single-phase estimate for 2083/84. Rebates, fines and other fees are not included.",save:"You save",fin:"You pay",left:"days left",ago:"days ago",each:"Each person",en:"Energy charge",min:"Minimum charge",vt:"VAT",tl:"Total"});
+function powerBill(u,a){const first=a===0?(u<=20?0:3):[3,4,5,6][a];let e=0,vatBase=0,low=0;
+ for(const[top,r]of[[20,first],[30,6.5],[50,8],[250,9.5],[Infinity,11]]){const q=Math.max(0,Math.min(u,top)-low);e+=q*r;vatBase+=Math.max(0,Math.min(u,top)-Math.max(low,50))*r;low=top}
+ const band=u<=20?0:u<=50?1:u<=100?2:u<=250?3:4;
+ const min=[[30,50,75,125],[50,75,100,125],[75,100,125,150],[100,125,150,200],[150,175,200,250]][band][a];
+ return{e,min,vat:vatBase*.05,total:e+min+vatBase*.05}}
+function more(){const t=T[lang],put=(id,x)=>$(id+"Out").textContent=x;
+ const fr=num("xfr",1e6);put("remit",fr?rs(num("xfa",1e10)*fr):"");
+ const b=powerBill(Math.round(num("xun",1e5)),+$("xamp").value);put("power",t.en+": "+rs(b.e)+"\n"+t.min+": "+rs(b.min)+"\n"+t.vt+": "+rs(b.vat)+"\n"+t.tl+": "+rs(b.total))}
+const prior=labels;labels=()=>{prior();more()};
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+document.addEventListener("input",more);
+labels();
+</script>
+<script>
+Object.assign(T.ne,{nepse:"सेयर नाफा/घाटा (NEPSE)",qty:"कित्ता",bp:"किनेको भाउ (रु.)",sp:"बेचेको भाउ (रु.)",long:"३६५ दिनभन्दा बढी राखेको",nepseNote:"साधारण सेयर, व्यक्तिगत लगानीकर्ताको अनुमान। ब्रोकर कमिसन, सेबोन शुल्क, DP रु. २५ र लाभकर (५% वा ३.७५%) समावेश। आफ्नो ब्रोकरको बिलसँग मिलाउनुहोस्।",cost:"किन्दा लागेको जम्मा",got:"बेचेर हातमा आउने",cgt:"लाभकर",profit:"खुद नाफा",loss:"घाटा"});
+Object.assign(T.en,{nepse:"Share profit or loss (NEPSE)",qty:"Number of shares",bp:"Buy price (Rs)",sp:"Sell price (Rs)",long:"Held for more than 365 days",nepseNote:"Estimate for ordinary shares, individual investors. Includes broker commission, SEBON fee, Rs 25 DP charge and capital gains tax (5% or 3.75%). Check against your broker's bill.",cost:"Total cost to buy",got:"You receive on selling",cgt:"Capital gains tax",profit:"Net profit",loss:"Loss"});
+function fees(x){const r=x<=5e4?.0036:x<=5e5?.0033:x<=2e6?.0031:x<=1e7?.0027:.0024;return x?Math.max(10,x*r)+x*.00015+25:0}
+function share(q,bp,sp,long){const B=q*bp,S=q*sp,cost=B+fees(B),net=S-fees(S),tax=Math.max(0,net-cost)*(long?.0375:.05);return{cost,tax,got:net-tax,pl:net-tax-cost}}
+function nep(){const t=T[lang],x=share(Math.round(num("nq",1e8)),num("nb",1e7),num("ns",1e7),$("nl").checked);
+ $("nepseOut").textContent=t.cost+": "+rs(x.cost)+"\n"+t.got+": "+rs(x.got)+"\n"+t.cgt+": "+rs(x.tax)+"\n"+(x.pl<0?t.loss:t.profit)+": "+rs(Math.abs(x.pl))}
+const earlier=labels;labels=()=>{earlier();nep()};
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+document.addEventListener("input",nep);
 labels();
 </script>
