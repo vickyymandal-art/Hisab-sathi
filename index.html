@@ -53,6 +53,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{padding:4px 12px;bor
 <section id="remit" hidden><h2 data-t="remit"></h2><label><span data-t="famt"></span><input id="xfa" type="number" inputmode="decimal" min="0" value="1000"></label><label><span data-t="frate"></span><input id="xfr" type="number" inputmode="decimal" min="0" value=""></label><p class="res" id="remitOut" aria-live="polite"></p><p class="key" data-t="remitNote"></p></section>
 <section id="power" hidden><h2 data-t="power"></h2><label><span data-t="amp"></span><select id="xamp"><option value="0">5 A</option><option value="1">15 A</option><option value="2">30 A</option><option value="3">60 A</option></select></label><label><span data-t="unitsUsed"></span><input id="xun" type="number" inputmode="decimal" min="0" value="100"></label><p class="res" id="powerOut" aria-live="polite"></p><p class="key" data-t="powerNote"></p></section>
 <section id="nepse" hidden><h2 data-t="nepse"></h2><label><span data-t="qty"></span><input id="nq" type="number" inputmode="decimal" min="0" value="100"></label><label><span data-t="bp"></span><input id="nb" type="number" inputmode="decimal" min="0" value="500"></label><label><span data-t="sp"></span><input id="ns" type="number" inputmode="decimal" min="0" value="600"></label><label><input type="checkbox" id="nl"><span data-t="long"></span></label><p class="res" id="nepseOut" aria-live="polite"></p><p class="key" data-t="nepseNote"></p></section>
+<section id="byaj" hidden><h2 data-t="byaj"></h2><label><span data-t="bamt"></span><input id="bamt" type="number" min="0" value="100000"></label><label><span data-t="brate"></span><input id="brate" type="number" min="0" step="0.01" value="0.83"></label><label data-t="bfrom"></label><div class="d" id="bf"><input type="number" placeholder="साल" aria-label="साल"><input type="number" placeholder="महिना" aria-label="महिना"><input type="number" placeholder="गते" aria-label="गते"></div><label data-t="bto"></label><div class="d" id="bt"><input type="number" placeholder="साल" aria-label="साल"><input type="number" placeholder="महिना" aria-label="महिना"><input type="number" placeholder="गते" aria-label="गते"></div><p class="res" id="byajOut" aria-live="polite"></p><p class="key" data-t="byajNote"></p></section>
 <footer style="margin:24px 0;border-top:1px solid var(--line);padding-top:12px">
 <details><summary style="cursor:pointer;color:var(--blue);font-weight:800">❤️ <span data-t="support"></span></summary>
 <p data-t="supportText"></p>
@@ -185,5 +186,22 @@ labels();
 <script>
 Object.assign(T.ne,{support:"हामीलाई सहयोग गर्नुहोस्",supportText:"यो एप निःशुल्क छ। मन लागे eSewa बाट सहयोग गर्न सक्नुहुन्छ।",contact:"सम्पर्क"});
 Object.assign(T.en,{support:"Support us",supportText:"This app is free. If you like it, you can support it through eSewa.",contact:"Contact"});
+labels();
+</script>
+<script>
+IDS.push("byaj");T.ne.tabs.push("ऋण ब्याज");T.en.tabs.push("Byaj");
+Object.assign(T.ne,{byaj:"व्यक्तिगत ऋणको ब्याज",bamt:"साँवा (रु.)",brate:"ब्याजदर (रु. प्रति सय प्रति महिना)",bfrom:"ऋण लिएको मिति (वि.सं.)",bto:"हिसाब गर्ने मिति (वि.सं.)",byajNote:"साधारण ब्याज, १ महिनाभन्दा कम दिनलाई ३० दिनको महिना मानिएको। देवानी संहिताअनुसार व्यक्तिगत ऋणमा वार्षिक १०% भन्दा बढी ब्याज र चक्रवृद्धि ब्याज लिन पाइँदैन, र जम्मा ब्याज साँवाभन्दा बढ्न हुँदैन। विवाद भए वकिलसँग सल्लाह लिनुहोस्।",span:"अवधि",intr:"ब्याज",owed:"साँवा + ब्याज",over:"⚠️ यो दर कानुनी सीमा (वार्षिक १०%) भन्दा बढी छ।",legal:"कानुनी अधिकतम ब्याज"});
+Object.assign(T.en,{byaj:"Personal loan interest",bamt:"Loan amount (Rs)",brate:"Rate (Rs per 100 per month)",bfrom:"Loan date (BS)",bto:"Calculate up to (BS)",byajNote:"Simple interest, with extra days counted on a 30-day month. Under Nepal's Civil Code, a personal loan cannot charge more than 10% a year or compound interest, and total interest cannot exceed the loan amount. Ask a lawyer about a dispute.",span:"Period",intr:"Interest",owed:"Loan + interest",over:"⚠️ This rate is above the legal limit (10% a year).",legal:"Legal maximum interest"});
+function byaj(){const t=T[lang],out=$("byajOut");if(!ND){out.textContent=t.noLib;return}
+ try{const a=read("bf","bs"),z=read("bt","bs");if(z<a)throw 0;const x=parts(a),y=parts(z);
+  let m=(y[0]-x[0])*12+y[1]-x[1];if(shift(x,m)>z)m--;const days=day(z)-day(shift(x,m)),months=m+days/30;
+  const P=num("bamt",1e11),r=num("brate",1000),I=P*r/100*months,max=Math.min(P,P*.1*months/12);
+  let text=t.span+": "+dig(String(m))+" "+t.ym[1]+" "+dig(String(days))+" "+t.ym[2]+"\n"+t.intr+": "+rs(I)+"\n"+t.owed+": "+rs(P+I);
+  if(r*12>10||I>P)text+="\n"+(r*12>10?t.over+"\n":"")+t.legal+": "+rs(max);
+  out.textContent=text}catch(e){out.textContent=t.bad}}
+if(ND){const n=parts(today());[n[0],n[1]+1,n[2]].forEach((v,k)=>{$("bt").children[k].value=v;$("bf").children[k].value=k?v:v-1})}
+const last=labels;labels=()=>{last();byaj()};
+$("lang").onclick=()=>{lang=lang==="ne"?"en":"ne";try{localStorage.setItem("lang",lang)}catch(e){}labels()};
+document.addEventListener("input",byaj);
 labels();
 </script>
